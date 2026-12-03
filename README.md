@@ -1,57 +1,86 @@
 # House Price Prediction
 
-## About the Project
+## Project Overview
+This project focuses on predicting house prices using machine learning techniques. It uses the **House Prices – Advanced Regression Techniques** dataset from Kaggle.
 
-This project focuses on predicting house prices based on different property features. The main goal is to understand how factors such as house area, quality, garage, basement, and other features influence the selling price of a house.
+The goal is to analyze housing features, preprocess the data, train regression models, and predict house sale prices.
 
 ## Dataset
+**Source:** [Kaggle – House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data)
 
-The project uses two datasets:
-
-- `train.csv` – Contains the training data along with house sale prices.
-- `test.csv` – Contains the data used to generate price predictions.
+The dataset contains:
+- `train.csv` – Training data with house features and sale prices.
+- `test.csv` – Test data without sale prices.
+- `data_description.txt` – Description of the dataset features.
 
 ## Technologies Used
-
 - Python
-- NumPy
+- Google Colab
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
-- SciPy
-- Missingno
 - Scikit-learn
 - XGBoost
+- SciPy
 
-## Project Steps
+## Project Workflow
 
-- Loaded and explored the training and testing datasets.
-- Performed exploratory data analysis using graphs and visualizations.
-- Checked missing values and feature correlations.
-- Applied log transformation to the target variable to reduce skewness.
-- Handled missing values and removed features with excessive missing data.
-- Created new features such as total area, total bathrooms, and other property-related indicators.
-- Applied transformations to numerical features.
-- Converted categorical features using one-hot encoding.
-- Split the training data into training and validation sets.
-- Built and evaluated different regression models.
+1. Imported the required Python libraries.
+2. Loaded and explored the dataset.
+3. Analyzed missing values and handled them.
+4. Performed exploratory data analysis (EDA).
+5. Visualized relationships between features and sale prices.
+6. Identified and removed outliers.
+7. Applied logarithmic transformation to the target variable.
+8. Performed feature engineering.
+9. Handled skewed numerical features.
+10. Applied one-hot encoding to categorical variables.
+11. Split the data into training and testing sets.
+12. Trained and evaluated three regression models:
+    - Lasso Regression
+    - Ridge Regression
+    - XGBoost Regressor
+13. Generated house price predictions using Ridge Regression.
+14. Exported the predictions to a CSV file.
 
-## Models Used
+## Model Evaluation
 
-- Lasso Regression
-- Ridge Regression
-- XGBoost Regressor
-
-## Evaluation Metrics
-
-- Mean Squared Error (MSE)
+The models were evaluated using:
 - Root Mean Squared Error (RMSE)
+- Mean Squared Error (MSE)
 - Mean Absolute Error (MAE)
 
-## Results
+**Final model selected:** Ridge Regression
 
-The models were evaluated using the validation dataset. The notebook uses the Ridge Regression model to generate house price predictions and saves them in `result_ridge.csv`.
+Ridge Regression achieved a test RMSE of approximately **0.1135**, compared with 0.1626 for Lasso and 0.1232 for XGBoost.
+
+## Output
+
+The final predictions are saved in:
+
+`result_ridge.csv`
+
+The output file contains two columns:
+
+- `Id` – House identification number.
+- `SalePrice` – Predicted house sale price.
+
+## How to Run
+
+1. Download the project notebook.
+2. Open it using Google Colab.
+3. Download the Kaggle dataset.
+4. Upload `train.csv`, `test.csv`, and `data_description.txt` to Colab.
+5. Run the notebook cells in order.
+6. The final prediction file will be generated as `result_ridge.csv`.
 
 ## Conclusion
 
-This project gave me practical experience in regression, feature engineering, handling missing data, and comparing different machine learning models for predicting house prices.
+This project demonstrates the application of machine learning in real estate price prediction. Through data preprocessing, exploratory data analysis, feature engineering, and regression modeling, Ridge Regression was selected as the final model based on its test performance.
+
+---
+
+**Project:** House Price Prediction  
+**Platform:** Google Colab  
+**Dataset:** Kaggle – House Prices: Advanced Regression Techniques
