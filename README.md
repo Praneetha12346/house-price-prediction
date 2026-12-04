@@ -1,86 +1,61 @@
-# House Price Prediction
-
-## Project Overview
-This project focuses on predicting house prices using machine learning techniques. It uses the **House Prices – Advanced Regression Techniques** dataset from Kaggle.
-
-The goal is to analyze housing features, preprocess the data, train regression models, and predict house sale prices.
-
-## Dataset
-**Source:** [Kaggle – House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data)
-
-The dataset contains:
-- `train.csv` – Training data with house features and sale prices.
-- `test.csv` – Test data without sale prices.
-- `data_description.txt` – Description of the dataset features.
-
-## Technologies Used
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- XGBoost
-- SciPy
-
-## Project Workflow
-
-1. Imported the required Python libraries.
-2. Loaded and explored the dataset.
-3. Analyzed missing values and handled them.
-4. Performed exploratory data analysis (EDA).
-5. Visualized relationships between features and sale prices.
-6. Identified and removed outliers.
-7. Applied logarithmic transformation to the target variable.
-8. Performed feature engineering.
-9. Handled skewed numerical features.
-10. Applied one-hot encoding to categorical variables.
-11. Split the data into training and testing sets.
-12. Trained and evaluated three regression models:
-    - Lasso Regression
-    - Ridge Regression
-    - XGBoost Regressor
-13. Generated house price predictions using Ridge Regression.
-14. Exported the predictions to a CSV file.
-
-## Model Evaluation
-
-The models were evaluated using:
-- Root Mean Squared Error (RMSE)
-- Mean Squared Error (MSE)
-- Mean Absolute Error (MAE)
-
-**Final model selected:** Ridge Regression
-
-Ridge Regression achieved a test RMSE of approximately **0.1135**, compared with 0.1626 for Lasso and 0.1232 for XGBoost.
-
-## Output
-
-The final predictions are saved in:
-
+House Price Prediction
+Project Overview
+This project predicts residential house sale prices using property-related features from the Ames Housing dataset. It applies regression techniques and compares Lasso Regression, Ridge Regression, and XGBoost Regressor.
+Objectives
+Explore housing data and identify relationships between property features and sale prices.
+Handle missing values and outliers.
+Perform feature engineering and transform numerical and categorical features.
+Train and evaluate regression models.
+Generate house price predictions using the Ridge Regression model.
+Technologies Used
+Python
+Google Colab / Jupyter Notebook
+NumPy
+Pandas
+Matplotlib
+Seaborn
+SciPy
+Missingno
+Scikit-learn
+XGBoost
+Dataset Files
+Place the following files in the notebook's working directory (in Google Colab, the notebook currently reads them from `/content/`):
+`train.csv` — training dataset containing the `SalePrice` target.
+`test.csv` — testing dataset for final predictions.
+`data_description.txt` — feature descriptions used during data exploration.
+The notebook expects these files to be available at:
+`/content/train.csv`
+`/content/test.csv`
+`/content/data_description.txt`
+Workflow
+Load and inspect the training and testing datasets.
+Perform exploratory data analysis, including distributions, missing-value analysis, correlations, and visualizations.
+Remove selected outliers based on `GrLivArea`.
+Apply a log transformation to `SalePrice`.
+Combine training and testing features for preprocessing.
+Handle missing values, remove features with excessive missing values, and create additional features.
+Transform skewed numerical features and one-hot encode categorical features.
+Split the labeled training data into training and validation subsets.
+Train and evaluate Lasso, Ridge, and XGBoost regression models using MSE, RMSE, and MAE.
+Use Ridge Regression to predict prices for the separate test dataset and reverse the log transformation.
+Model Evaluation
+The saved notebook outputs report the following validation results:
+Model	Test RMSE	Test MAE
+Lasso Regression	0.16257	0.12014
+Ridge Regression	0.11352	0.08088
+XGBoost Regressor	0.12321	0.09079
+Ridge Regression achieved the lowest validation RMSE and MAE among the three models in the recorded run.
+Output
+The notebook saves the final predictions to:
 `result_ridge.csv`
-
-The output file contains two columns:
-
-- `Id` – House identification number.
-- `SalePrice` – Predicted house sale price.
-
-## How to Run
-
-1. Download the project notebook.
-2. Open it using Google Colab.
-3. Download the Kaggle dataset.
-4. Upload `train.csv`, `test.csv`, and `data_description.txt` to Colab.
-5. Run the notebook cells in order.
-6. The final prediction file will be generated as `result_ridge.csv`.
-
-## Conclusion
-
-This project demonstrates the application of machine learning in real estate price prediction. Through data preprocessing, exploratory data analysis, feature engineering, and regression modeling, Ridge Regression was selected as the final model based on its test performance.
-
----
-
-**Project:** House Price Prediction  
-**Platform:** Google Colab  
-**Dataset:** Kaggle – House Prices: Advanced Regression Techniques
+The CSV contains:
+`Id` — test record identifier.
+`SalePrice` — predicted house sale price on the original price scale.
+How to Run
+Open `House_Price_Prediction_Task_2.ipynb` in Google Colab.
+Upload `train.csv`, `test.csv`, and `data_description.txt` to `/content/`.
+Run the notebook cells from top to bottom.
+After successful execution, locate `result_ridge.csv` in the Colab Files panel.
+Notes
+The reported metrics are from the notebook's saved outputs and are measured on the validation split, not the separate competition test dataset.
+The notebook uses the trained Ridge Regression model for the final test-set predictions.
